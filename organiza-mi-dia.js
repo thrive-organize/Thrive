@@ -158,7 +158,7 @@
 
   $("plan-generate").onclick = () => {
     const raw = $("plan-tasks").value;
-    const tasks = raw.split(/[,;\n]+/)
+    const tasks = raw.replaceAll(String.fromCharCode(10), ",").split(",")
       .map(t => t.trim()).filter(Boolean);
 
     if (!tasks.length) {
