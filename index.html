@@ -44,5 +44,45 @@
 <script src="study-assistant.js?v=13"></script>
 <script src="app.js?v=13"></script>
 <script src="organiza-mi-dia.js?v=5"></script>
-</body>
+
+<div id="instalar-thrive" style="position:fixed;bottom:105px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;z-index:9999;">
+  <button id="boton-instalar" style="background:#315c49;color:white;border:1px solid #a4c4ad;border-radius:25px;padding:14px 22px;font-size:15px;box-shadow:0 5px 20px #0004;">
+    📲 Instalar Thrive gratis
+  </button>
+</div>
+<script>
+(function () {
+  const contenedor = document.getElementById('instalar-thrive');
+  const boton = document.getElementById('boton-instalar');
+  let instalacion = null;
+
+  if (window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone) {
+    contenedor.remove();
+    return;
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    instalacion = e;
+  });
+
+  window.addEventListener('appinstalled', function () {
+    contenedor.remove();
+  });
+
+  boton.addEventListener('click', async function () {
+    if (instalacion) {
+      instalacion.prompt();
+      await instalacion.userChoice;
+      instalacion = null;
+    } else if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      alert('En Safari, tocá Compartir y después Agregar a pantalla de inicio.');
+    } else {
+      alert('En Chrome, abrí el menú de tres puntos y elegí Instalar aplicación o Agregar a pantalla principal. Si estás en Instagram o TikTok, abrí primero el enlace en Chrome.');
+    }
+  });
+})();
+</script>
+  </body>
 </html>
